@@ -1,0 +1,57 @@
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" (click)="close.emit()"></div>
+
+    <!-- Modal -->
+    <div
+        class="relative w-full max-w-lg glass-panel rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-sky-500/10 rounded-lg text-sky-400">
+                    <lucide-icon [name]="Key" class="w-5 h-5"></lucide-icon>
+                </div>
+                <h3 class="text-lg font-bold text-white">API Configuration</h3>
+            </div>
+            <button (click)="close.emit()" class="text-secondary hover:text-primary transition-colors">
+                <lucide-icon [name]="X" class="w-5 h-5"></lucide-icon>
+            </button>
+        </div>
+
+        <div class="p-6 space-y-6">
+            <div class="space-y-4">
+                <label class="block text-sm font-medium text-primary">OpenRouter API Key</label>
+                <div class="relative">
+                    <input type="password" [(ngModel)]="keyInput" placeholder="sk-or-..."
+                        class="w-full glass-input rounded-lg px-4 py-3 pl-10 text-sm placeholder-slate-500 text-primary focus:ring-2 focus:ring-sky-500/50">
+                    <div class="absolute left-3 top-3 text-secondary">
+                        <lucide-icon [name]="Key" class="w-4 h-4"></lucide-icon>
+                    </div>
+                </div>
+                <p class="text-xs text-secondary flex items-center gap-1">
+                    Keys are stored locally in your browser.
+                    <a href="https://openrouter.ai/keys" target="_blank"
+                        class="text-sky-400 hover:underline flex items-center gap-0.5">
+                        Get a key <lucide-icon [name]="ExternalLink" class="w-3 h-3"></lucide-icon>
+                    </a>
+                </p>
+            </div>
+
+            <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4">
+                <p class="text-xs text-indigo-300">
+                    <strong>Tip:</strong> Leave empty to use "Demo Mode" (simulated responses).
+                </p>
+            </div>
+        </div>
+
+        <div class="p-4 bg-white/5 border-t border-white/10 flex justify-end gap-3">
+            <button (click)="close.emit()"
+                class="px-4 py-2 rounded-lg text-sm font-medium text-secondary hover:bg-white/5 transition-colors">
+                Cancel
+            </button>
+            <button (click)="save()"
+                class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-sm font-medium shadow-lg shadow-sky-500/20 transition-all">
+                Save Configuration
+            </button>
+        </div>
+    </div>
+</div>

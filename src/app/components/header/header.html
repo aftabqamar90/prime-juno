@@ -1,0 +1,21 @@
+<header class="sticky top-0 z-50 w-full border-b border-glass glass-panel">
+    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+
+        <div class="flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-80">
+            <div class="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20">
+                <lucide-icon [name]="Layers" class="w-6 h-6 text-accent-primary"></lucide-icon>
+            </div>
+            <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-300 to-indigo-300">
+                LLM Council
+            </span>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <app-theme-switcher></app-theme-switcher>
+            <button (click)="openSettings.emit()"
+                class="p-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-glass transition-all text-secondary hover:text-accent-primary group">
+                <lucide-icon [name]="Settings" class="w-5 h-5 transition-transform group-hover:rotate-90"></lucide-icon>
+            </button>
+        </div>
+    </div>
+</header>

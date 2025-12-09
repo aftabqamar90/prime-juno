@@ -1,0 +1,76 @@
+<div class="min-h-screen text-slate-50 font-sans selection:bg-sky-500/30">
+
+  <app-header (openSettings)="openKeyModal()"></app-header>
+
+  <main class="container mx-auto px-4 py-8 max-w-6xl space-y-12">
+
+    <!-- Hero / Input Section -->
+    <div class="flex flex-col items-center justify-center space-y-8 py-8">
+      <div class="text-center space-y-4 max-w-2xl">
+        <h1
+          class="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-500">
+          The Council is in Session
+        </h1>
+        <p class="text-slate-400 text-lg">
+          Query multiple advanced AI models simultaneously and receive a synthesized consensus.
+        </p>
+      </div>
+
+      <div class="w-full max-w-3xl relative z-10">
+        <app-query-input [isThinking]="isThinking" (querySubmitted)="handleQuery($event)">
+        </app-query-input>
+      </div>
+    </div>
+
+    <!-- Council Grid -->
+    <div *ngIf="query" class="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold text-slate-200 flex items-center gap-2">
+          <span class="w-2 h-8 bg-sky-500 rounded-full"></span>
+          Council Deliberation
+        </h2>
+        <div class="flex items-center gap-4 text-sm font-medium">
+          <span [class.text-sky-400]="currentPhase === 'answering'"
+            [class.text-secondary]="currentPhase !== 'answering'">1. Individual</span>
+          <span class="text-glass-border">→</span>
+          <span [class.text-accent-primary]="currentPhase === 'ranking'"
+            [class.text-secondary]="currentPhase !== 'ranking'">2. Peer Review</span>
+          <span class="text-glass-border">→</span>
+          <span [class.text-emerald-400]="currentPhase === 'synthesizing'"
+            [class.text-secondary]="currentPhase !== 'synthesizing'">3. Consensus</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <app-council-member *ngFor="let model of models" [model]="model" [response]="getResponse(model.id)"
+          [isThinking]="isThinking && currentPhase === 'answering'">
+        </app-council-member>
+      </div>
+    </div>
+
+    <!-- Ranking Matrix (Phase 2) -->
+    <div *ngIf="rankings.length > 0" class="py-4">
+      <app-ranking-matrix [rankings]="rankings"></app-ranking-matrix>
+    </div>
+
+    <!-- Synthesis Section (Phase 3) -->
+    <div *ngIf="synthesis || currentPhase === 'synthesizing'"
+      class="py-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+
+      <div *ngIf="currentPhase === 'synthesizing' && !synthesis"
+        class="flex items-center gap-2 text-emerald-400 mb-4 animate-pulse">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Chairman is synthesizing a consensus...</span>
+      </div>
+
+      <app-synthesis-view *ngIf="synthesis" [content]="synthesis"></app-synthesis-view>
+    </div>
+
+  </main>
+
+  <!-- Key Modal -->
+  <app-api-key-modal *ngIf="showKeyModal" [currentKey]="llmService.apiKey()" (close)="closeKeyModal()"
+    (saveKey)="llmService.setApiKey($event)">
+  </app-api-key-modal>
+
+</div>
